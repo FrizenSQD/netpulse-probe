@@ -1,0 +1,19 @@
+# Build artifacts & compiled binaries
+build/
+release-artifacts/
+*.exe
+*.o
+*.obj
+*.a
+*.out
+netpulse-probe
+test_netpulse
+tests/test_netpulse
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
