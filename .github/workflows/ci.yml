@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    name: Linux (GCC C17)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain
+        run: gcc --version
+
+      - name: Build CLI and test suite
+        run: make all && make test
+
+      - name: CLI smoke check
+        run: |
+          ./netpulse-probe --version
+          ./netpulse-probe --help
+
+      - name: Build stripped release binary
+        run: make release && ls -lh netpulse-probe
+
+  build-windows:
+    name: Windows (MinGW-w64 GCC C17)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain
+        shell: pwsh
+        run: gcc --version
+
+      - name: Build CLI
+        shell: pwsh
+        run: ./build.ps1 build
+
+      - name: Run unit and loopback integration tests
+        shell: pwsh
+        run: ./build.ps1 test
+
+      - name: CLI smoke check
+        shell: pwsh
+        run: |
+          ./netpulse-probe.exe --version
+          ./netpulse-probe.exe --help
+
+      - name: Build stripped release binary
+        shell: pwsh
+        run: ./build.ps1 release
